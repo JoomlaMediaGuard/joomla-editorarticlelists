@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="package" version="4.0" method="upgrade">
+	<name>PKG_EDITORARTICLELISTS</name>
+	<packagename>editorarticlelists</packagename>
+	<author>Marek Gajdziński</author>
+	<creationDate>2026-11-27</creationDate>
+	<copyright>Copyright (C) 2026 Marek Gajdziński. All rights reserved.</copyright>
+	<license>GNU General Public License version 2 or later</license>
+	<version>1.0.0</version>
+	<authorEmail>joomlamediaguard@gmail.com</authorEmail>
+	<authorUrl>https://github.com/JoomlaMediaGuard/joomla-editorarticlelists</authorUrl>
+	<packager>Marek Gajdziński</packager>
+	<packagerurl>https://github.com/JoomlaMediaGuard/joomla-editorarticlelists</packagerurl>
+	<description>PKG_EDITORARTICLELISTS_XML_DESCRIPTION</description>
+
+	<scriptfile>script.php</scriptfile>
+
+	<files folder="packages">
+		<file type="component" id="com_editorarticlelists">com_editorarticlelists.zip</file>
+		<file type="plugin" id="editorarticlelists" group="content">plg_content_editorarticlelists.zip</file>
+	</files>
+
+	<languages folder="language">
+		<language tag="en-GB">en-GB/pkg_editorarticlelists.sys.ini</language>
+		<language tag="pl-PL">pl-PL/pkg_editorarticlelists.sys.ini</language>
+	</languages>
+
+	<updateservers>
+		<server type="extension" priority="1" name="Editor Article Lists Package">https://githubusercontent.com/JoomlaMediaGuard/joomla-editorarticlelists/main/update.xml</server>
+	</updateservers>
+</extension>
