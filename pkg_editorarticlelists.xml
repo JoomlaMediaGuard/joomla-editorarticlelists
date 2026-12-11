@@ -26,6 +26,6 @@
 	</languages>
 
 	<updateservers>
-		<server type="extension" priority="1" name="Editor Article Lists Package">https://githubusercontent.com/JoomlaMediaGuard/joomla-editorarticlelists/main/update.xml</server>
+		<server type="extension" priority="1" name="Editor Article Lists Package">https://raw.githubusercontent.com/JoomlaMediaGuard/joomla-editorarticlelists/main/update.xml</server>
 	</updateservers>
 </extension>
