@@ -9,7 +9,7 @@
 
 namespace MGajdzinski\Component\Editorarticlelists\Site\View\Unpublished;
 
-defined('_JEXEC') or die;
+\defined('_JEXEC') or die;
 
 use Joomla\CMS\Factory;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;

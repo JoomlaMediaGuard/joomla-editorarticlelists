@@ -80,6 +80,16 @@ final class Editorarticlelists extends CMSPlugin implements SubscriberInterface
 	{
 		$app = $this->getApplication();
 
+		// Ignore and clear session state if it was created for the com_content component's own preview view
+		if ($app->getUserState('com_editorarticlelists.return_is_preview', false)) {
+			$app->setUserState('com_editorarticlelists.return_url', null);
+			$app->setUserState('com_editorarticlelists.return_article_id', null);
+			$app->setUserState('com_editorarticlelists.return_menu_title', null);
+			$app->setUserState('com_editorarticlelists.return_is_preview', null);
+
+			return '';
+		}
+
 		// Retrieve article ID and return state saved by DisplayController::preview()
 		$articleId = (int) ($item->id ?? 0);
 		$savedId   = (int) $app->getUserState('com_editorarticlelists.return_article_id', 0);

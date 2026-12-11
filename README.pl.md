@@ -1,32 +1,42 @@
 # Editor Article Lists (`pkg_editorarticlelists`) dla Joomla 4, 5 i 6
 
-Lekki, natywny pakiet redakcyjny front-endu dla systemów **Joomla 4, 5 oraz 6**, udostępniający autorom, redaktorom i wydawcom dedykowane widoki pozycji menu do wygodnego zarządzania **własnymi artykułami** oraz **wszystkimi nieopublikowanymi artykułami** w całej witrynie — wraz z automatycznym przyciskiem „Powrót do listy” w podglądzie artykułu, weryfikacją uprawnień ACL/wtyczek na żywo oraz pełną obsługą Obiegów pracy (Joomla Workflows).
+Pakiet rozszerzeń redakcyjnych na front witryny dla **Joomla 4, 5 i 6**, umożliwiający autorom oraz redaktorom przeglądanie własnych artykułów i nieopublikowanych szkiców z całego serwisu w przejrzystych tabelach, sprawdzanie pełnych metadanych redakcyjnych w dedykowanym podglądzie przed publikacją oraz wygodny powrót do przefiltrowanej listy.
 
 ---
 
-## 📦 Zawartość pakietu
+## Zawartość pakietu
 
-Instalacja paczki `pkg_editorarticlelists.zip` automatycznie instaluje i konfiguruje dwa ściśle współpracujące rozszerzenia:
+Pakiet instalacyjny (`pkg_editorarticlelists.zip`) instaluje i aktualizuje jednocześnie dwa rozszerzenia:
 
-1. **`com_editorarticlelists` (Komponent front-endu)** — dostarcza dwa dedykowane typy pozycji menu:
-   * **Twoje artykuły (`userarticles`)**: Wyświetla listę wszystkich aktywnych artykułów utworzonych przez aktualnie zalogowanego użytkownika (opublikowanych oraz nieopublikowanych — artykuły zarchiwizowane i przeniesione do kosza są pomijane).
-   * **Nieopublikowane (`unpublished`)**: Wyświetla listę wszystkich nieopublikowanych artykułów (`state = 0`) z całego serwisu, ułatwiając redaktorom i wydawcom szybki przegląd, podgląd i publikację oczekujących szkiców.
-2. **`plg_content_editorarticlelists` (Wtyczka treści)** — włączana automatycznie podczas instalacji pakietu:
-   * Wyświetla przycisk Bootstrap **„Powrót do: `<Tytuł pozycji menu>`”** nad i/lub pod treścią artykułu otwartego z widoku komponentu *Editor Article Lists*.
-   * Zachowuje dokładny numer strony paginacji, limit wyświetlanych pozycji oraz wybrane sortowanie kolumn po powrocie na listę.
+1. **Komponent (`com_editorarticlelists`)** — udostępnia dwa widoki pozycji menu na froncie oraz dedykowany widok podglądu redakcyjnego:
+   * **Nieopublikowane** — wyświetla nieopublikowane, oczekujące na publikację oraz wygasłe artykuły z całej witryny (lub wybranych kategorii) dla redaktorów i wydawców.
+   * **Twoje artykuły** — wyświetla wszystkie artykuły utworzone przez aktualnie zalogowanego użytkownika niezależnie od ich statusu publikacji.
+   * **Podgląd redakcyjny artykułu (`preview`)** — wbudowany widok podglądu na froncie witryny, który wyświetla dowolny artykuł (w tym nieopublikowane, oczekujące, wygasłe lub nieprzypisane do pozycji menu szkice) wraz z pełnymi metadanymi redakcyjnymi, polami dodatkowymi, tagami, łączami, statusem edycji/blokady oraz przyciskiem powrotu.
+2. **Wtyczka treści (`plg_content_editorarticlelists`)** — automatycznie dodaje przycisk **Powrót do listy** po przejściu z listy redakcyjnej do artykułu i zachowuje aktywne filtry, wyszukiwanie, sortowanie oraz paginację.
 
 ---
 
-## ✨ Najważniejsze funkcje
+## Najważniejsze funkcje
 
-* **Przejrzyste tabele redakcyjne we front-endzie**: Responsywne tabele Bootstrap 5 z sortowaniem po kolumnach (Tytuł, Autor, Kategoria, Data modyfikacji/utworzenia, Etap Workflow, Stan publikacji) oraz stronicowaniem.
-* **Inteligentna nawigacja powrotna (`DisplayController::preview`)**: Kliknięcie tytułu artykułu zapisuje dokładny adres URL źródłowej listy oraz tytuł pozycji menu w sesji użytkownika przed przekierowaniem na przyjazny adres SEF podglądu artykułu. Towarzysząca wtyczka treści wyświetla przycisk powrotu wyłącznie dla tego konkretnego artykułu i sesji.
-* **Pełna integracja z ACL oraz wtyczką `ArticleGuard`**:
-  * Respektuje natywne uprawnienia Joomli (`core.edit`, `core.edit.own`) oraz blokady pobrania do edycji (`checked_out`), wyświetlając dymki z nazwą redaktora i czasem zablokowania.
-  * Wywołuje zdarzenie `onContentBeforeDisplay` (`com_content.category`), dzięki czemu dynamicznie współpracuje z zewnętrznymi wtyczkami ograniczającymi edycję, takimi jak **[System - ArticleGuard](https://extensions.joomla.org/extension/access-a-security/system-articleguard)— ukrywając link edycji i wyświetlając ikonę blokady, gdy edycja jest zabroniona.
-* **Obsługa Obiegów pracy (Joomla Workflows)**: Automatycznie wykrywa, czy w komponentach artykułów włączono `workflow_enabled`, wyświetlając kolorowe etykiety etapów oraz sortowalną kolumnę *Etap*.
-* **3-stopniowe wyznaczanie przyjaznych adresów SEF**: Automatycznie dobiera czyste adresy SEF zarówno dla podglądu, jak i formularza edycji we front-endzie (`task=article.edit`) w oparciu o pozycję menu kategorii artykułu, awaryjną pozycję `com_content` lub stronę główną.
-* **Wielojęzyczność**: Pakiet zawiera kompletne pliki językowe dla języka **angielskiego (`en-GB`)** oraz **polskiego (`pl-PL`)**.
+* **4 ikony statusu publikacji z dokładnymi datami** — wyraźnie rozróżniają:
+  * **Nieopublikowany** (`state = 0`)
+  * **Oczekujący na publikację** (`state = 1` z przyszłą datą `publish_up` wyświetlaną w dymku)
+  * **Opublikowany** (`state = 1` aktualnie widoczny)
+  * **Wygasły** (`state = 1` z przeszłą datą `publish_down` wyświetlaną w dymku)
+* **Wbudowany podgląd redakcyjny** — otwiera nieopublikowane, oczekujące, wygasłe lub osierocone artykuły bezpośrednio z listy bez konieczności tworzenia ukrytych pozycji menu i bez błędów 404/403 dla autorów z uprawnieniem `core.edit.own`.
+* **Karta szczegółów redakcyjnych** — prezentuje kategorię (wraz z ostrzeżeniem, gdy kategoria jest nieopublikowana), poziom dostępu, etap obiegu pracy (workflow), autora, daty utworzenia, modyfikacji, rozpoczęcia i zakończenia publikacji, liczbę odsłon, status wyróżnienia, notatkę redakcyjną (`note`), pola dodatkowe (Custom Fields), tagi oraz łącza artykułu (`URL A/B/C`).
+* **Inteligentny przycisk edycji i wskaźnik blokady** — wyświetla link **Dostosuj** (`JGLOBAL_EDIT`), gdy użytkownik może edytować artykuł, lub ikonę kłódki **Zablokowane** z dymkiem informującym, kto i kiedy otworzył artykuł do edycji.
+* **Filtrowanie, sortowanie i paginacja** — filtrowanie po statusie, kategorii, autorze i frazie wyszukiwania, sortowanie po kolumnach oraz pełne zachowanie stanu listy po powrocie z podglądu lub edycji.
+* **Natywna architektura Joomla 4, 5 i 6** — nowoczesne MVC Joomli, przestrzenie nazw PHP 8.1+, Bootstrap 5 oraz WebAssetManager.
+* **Pełne wsparcie językowe** — zawiera kompletne pliki językowe dla języka polskiego (`pl-PL`) oraz angielskiego (`en-GB`).
+
+---
+
+## Wymagania
+
+* **Joomla:** 4.x, 5.x lub 6.x
+* **PHP:** 8.1.0 lub nowszy
+* **Baza danych:** MySQL 8.0.13+ / MariaDB 10.4+ / PostgreSQL 12.0+
 
 ---
 
@@ -39,7 +49,7 @@ Instalacja paczki `pkg_editorarticlelists.zip` automatycznie instaluje i konfigu
 
 ---
 
-## ⚙️ Konfiguracja i dobre praktyki
+## ⚙️ Konfiguracja
 
 ### 1. Utworzenie pozycji menu we front-endzie
 1. Przejdź do **Menu → [Twoje menu redakcyjne / użytkownika] → Utwórz nową pozycję menu**.
@@ -56,58 +66,78 @@ Instalacja paczki `pkg_editorarticlelists.zip` automatycznie instaluje i konfigu
    * **Nad artykułem**
    * **Pod artykułem**
 
-### 3. Wskazówka: Konfiguracja ukrytej pozycji menu „Artykuły osierocone”
-Gdy redaktor otwiera podgląd lub edycję artykułu, którego kategoria nie jest przypisana do żadnej pozycji menu (tzw. „artykuł osierocony”), Joomla potrzebuje kontekstu pozycji menu `com_content`, aby wygenerować czysty adres SEF zamiast otwierać artykuł wymieszany z modułami strony głównej.
-
-* Komponent automatycznie przeszukuje opublikowane pozycje menu `com_content` według ustalonego priorytetu.
-* Aby zapewnić czyste, przewidywalne adresy SEF oraz czytelny kontekst dla redaktora, utwórz dedykowaną ukrytą pozycję menu (np. **„Artykuły osierocone”**) w tym samym menu, w którym masz jedną lub dwie listy redakcyjne. Pozostaw wszystkie opcje pozycji jako domyślne z wyjątkiem poniższych:
-  1. **Zakładka Szczegóły**:
-     * **Typ pozycji menu**: *Artykuły → Lista artykułów w kategorii* (jedna kategoria)
-     * **Wybierz kategorię**: Wybierz dowolną opublikowaną kategorię artykułów spośród istniejących albo utwórz nową, dedykowaną do tego celu.
-  2. **Zakładka Opcje łącza**:
-     * **Pokazuj w menu**: **Nie** *(ukrywa pozycję w menu na stronie frontowej, zachowując aktywny routing SEF)*.
-  3. **Zakładka Opcje układu strony**:
-     * **Nagłówek strony**: Wpisz np. `Artykuły osierocone`
-     * **Pokaż nagłówek strony**: **Tak** *(opcjonalnie — wyświetla informacyjny nagłówek „Artykuły osierocone” nad podglądem artykułu)*.
-  4. **Kolejność pozycji w menu**: 
-     * Ustaw pozycję `Artykuły osierocone` jako kolejną - zaraz za listami redakcyjnymi
-  5. **Moduł Ścieżka powrotu / Breadcrumbs (zalecane)**:
-     * W konfiguracji modułu **Breadcrumbs** (*Treść → Moduły witryny → Ścieżka powrotu*) wyłącz przypisanie modułu do pozycji menu **„Artykuły osierocone”**, aby ścieżka nawigacji nie wyświetlała przypadkowej nazwy kategorii zastępczej i nie dezorientowała redaktora.
-
 ---
 
-## 📁 Repository Structure
+## 📁 Struktura repozytorium
 
 ```text
 joomla-editorarticlelists/
-├── com_editorarticlelists/        # Frontend component source files
+├── com_editorarticlelists/                 # Pliki źródłowe komponentu
 │   ├── admin/
+│   │   ├── language/                       # Pliki językowe zaplecza (en-GB, pl-PL)
+│   │   └── services/
+│   │       └── provider.php                # Dostawca usług DI
 │   ├── site/
-│   └── editorarticlelists.xml
-├── plg_content_editorarticlelists/ # Return button content plugin source files
-│   ├── language/
+│   │   ├── language/                       # Pliki językowe frontu (en-GB, pl-PL)
+│   │   ├── src/
+│   │   │   ├── Controller/
+│   │   │   │   └── DisplayController.php   # Główny kontroler widoków frontu
+│   │   │   ├── Service/
+│   │   │   │   └── Router.php              # Router przyjaznych adresów SEF
+│   │   │   └── View/
+│   │   │       ├── Preview/
+│   │   │       │   └── HtmlView.php        # Widok podglądu redakcyjnego artykułu
+│   │   │       ├── Unpublished/
+│   │   │       │   └── HtmlView.php        # Widok nieopublikowanych artykułów
+│   │   │       └── Yourarticles/
+│   │   │           └── HtmlView.php        # Widok artykułów zalogowanego autora
+│   │   └── tmpl/
+│   │       ├── preview/
+│   │       │   └── default.php             # Szablon podglądu redakcyjnego artykułu
+│   │       ├── unpublished/
+│   │       │   ├── default.php             # Szablon tabeli nieopublikowanych artykułów
+│   │       │   └── default.xml             # Definicja pozycji menu
+│   │       └── yourarticles/
+│   │           ├── default.php             # Szablon tabeli artykułów zalogowanego autora
+│   │           └── default.xml             # Definicja pozycji menu
+│   └── editorarticlelists.xml              # Manifest komponentu
+├── plg_content_editorarticlelists/         # Pliki źródłowe wtyczki przycisku powrotu
+│   ├── language/                           # Pliki językowe wtyczki (en-GB, pl-PL)
 │   ├── services/
+│   │   └── provider.php                    # Dostawca usług DI
 │   ├── src/
-│   └── editorarticlelists.xml
-├── language/                      # Package language files (en-GB, pl-PL)
-├── LICENSE                        # GNU General Public License v2.0
-├── pkg_editorarticlelists.xml     # Main package manifest
-├── README.md                      # English documentation
-├── README.pl.md                   # Polish documentation
-├── script.php                     # Package installer script (auto-enables plugin)
-└── update.xml                     # Joomla Update System XML manifest
+│   │   └── Extension/
+│   │       └── Editorarticlelists.php      # Klasa zdarzeń wtyczki treści
+│   └── editorarticlelists.xml              # Manifest wtyczki
+├── language/                               # Pliki językowe pakietu (en-GB, pl-PL)
+├── packages/                               # Archiwa ZIP podrozszerzeń pakietu
+│   ├── com_editorarticlelists.zip
+│   └── plg_content_editorarticlelists.zip
+├── LICENSE                                 # Licencja GNU General Public License v2.0
+├── pkg_editorarticlelists.xml                # Główny manifest pakietu
+├── README.md                               # Dokumentacja w języku angielskim
+├── README.pl.md                            # Dokumentacja w języku polskim
+├── script.php                              # Skrypt instalatora pakietu (automatycznie włącza wtyczkę)
+└── update.xml                              # Manifest serwera aktualizacji Joomla
 ```
-
-## 📋 Wymagania
-
-* **Joomla**: 4.x, 5.x lub 6.x
-* **PHP**: 8.1 lub nowszy
-* **Baza danych**: MySQL 8.0+ / MariaDB 10.4+ / PostgreSQL 12+
 
 ---
 
-## 📄 Licencja
+## Historia zmian (Changelog)
 
-Projekt jest udostępniany na licencji **GNU General Public License v2.0 lub późniejszej** — szczegóły znajdują się w pliku [LICENSE](https://github.com/JoomlaMediaGuard/joomla-editorarticlelists/blob/main/LICENSE).
+### v1.0.1 (Grudzień 2026)
+* **Nowość:** Dodano dedykowany widok **podglądu redakcyjnego artykułu** (`preview`), umożliwiający autorom i redaktorom podgląd nieopublikowanych, oczekujących, wygasłych oraz nieprzypisanych do menu artykułów bez konieczności tworzenia ukrytych pozycji menu.
+* **Nowość:** Dodano kartę **Szczegóły redakcyjne** w widoku podglądu prezentującą status kategorii, poziom dostępu, etap workflow, autora, komplet dat publikacji, odsłony, wyróżnienie, notatkę redakcyjną (`note`), pola dodatkowe, tagi oraz łącza artykułu.
+* **Nowość:** Dodano wskaźnik blokady **Zablokowane** z dymkiem zawierającym imię i nazwisko blokującego użytkownika oraz datę blokady, gdy artykuł jest otwarty do edycji przez innego redaktora.
+* **Ulepszenie:** Rozszerzono ikony stanu publikacji do 4 wyraźnych stanów (**Nieopublikowany**, **Oczekujący** z datą `publish_up`, **Opublikowany** oraz **Wygasły** z datą `publish_down`).
+* **Ulepszenie:** Wyrównano przycisk **Dostosuj** / **Zablokowane** w jednej linii z etykietami stanu pod tytułem artykułu.
+* **Poprawka:** Usunięto we wtyczce (`plg_content_editorarticlelists`) przyczynę wyświetlania ostrzeżenia na liście rozszerzeń na zapleczu Joomli.
 
-Copyright (C) 2026 **Marek Gajdziński**. Wszelkie prawa zastrzeżone.
+### v1.0.0
+* Pierwsze wydanie pakietu `pkg_editorarticlelists` (`com_editorarticlelists` + `plg_content_editorarticlelists`).
+
+---
+
+## Licencja
+
+Rozszerzenie udostępniane na licencji **GNU General Public License v2.0 lub nowszej** (`GPL-2.0-or-later`).

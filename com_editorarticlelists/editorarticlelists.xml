@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<extension type="component" version="4.0" method="upgrade">
+<extension type="component" method="upgrade">
 	<name>COM_EDITORARTICLELISTS</name>
 	<author>Marek Gajdziński</author>
-	<creationDate>2026-11-27</creationDate>
+	<creationDate>2026-12-11</creationDate>
 	<copyright>(C) 2026 Marek Gajdziński. All rights reserved.</copyright>
 	<license>GNU General Public License version 2 or later</license>
 	<authorEmail>joomlamediaguard@gmail.com</authorEmail>
 	<authorUrl>https://github.com/JoomlaMediaGuard/joomla-editorarticlelists</authorUrl>
-	<version>1.0.0</version>
+	<version>1.0.1</version>
 	<description>COM_EDITORARTICLELISTS_XML_DESCRIPTION</description>
 
 	<namespace path="src">MGajdzinski\Component\Editorarticlelists</namespace>
@@ -24,4 +24,8 @@
 			<folder>services</folder>
 		</files>
 	</administration>
+
+	<updateservers>
+		<server type="extension" priority="1" name="EditorArticleLists Updates">https://github.com/JoomlaMediaGuard/joomla-editorarticlelists/releases/latest/download/com_editorarticlelists.zip</server>
+	</updateservers>
 </extension>

@@ -9,7 +9,7 @@
  * @license     GNU General Public License version 2 or later
  */
 
-defined('_JEXEC') or die;
+\defined('_JEXEC') or die;
 
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
@@ -59,6 +59,10 @@ $defaultMenu       = $app->getMenu()->getDefault();
 $homeMenuItemid    = $defaultMenu ? (int) $defaultMenu->id : 0;
 $catMenuMap        = [];
 $fallbackContentId = 0;
+
+// Current SQL date and null date for checking scheduled publish_up / publish_down windows
+$currentSqlDate = Factory::getDate()->toSql();
+$nullSqlDate    = $db->getNullDate();
 
 foreach ($app->getMenu()->getItems('component', 'com_content') as $mItem) {
 	// Skip the default Home menu item so articles do not open mixed with Home page modules
@@ -251,22 +255,35 @@ if (!$user->guest) {
 								. '&return=' . $returnLink;
 							$editLink   = Route::_($rawEditUrl);
 
-							// 2. Article preview link (reuses the resolved $articleItemid; available only if category is published)
-							$isArticleViewable = ((int) ($item->category_published ?? 1) === 1);
-							$link              = '';
+							// 2. Article preview link (reuses the resolved $articleItemid; available if category is published and user has ACL rights)
+							$asset             = 'com_content.article.' . (int) $item->id;
+							$isOwnArticle      = ((int) $item->created_by === (int) $user->id);
+							$canEditGlobal     = $user->authorise('core.edit', $asset);
+							$canEditState      = $user->authorise('core.edit.state', $asset);
+							$canEditOwn        = $user->authorise('core.edit.own', $asset) && $isOwnArticle;
+							$isCatPublished    = ((int) ($item->category_published ?? 1) === 1);
+							$isNotPublishedYet = !empty($item->publish_up) && $item->publish_up !== $nullSqlDate && $item->publish_up > $currentSqlDate;
+							$isExpired         = !empty($item->publish_down) && $item->publish_down !== $nullSqlDate && $item->publish_down < $currentSqlDate;
+							$isLivePublished   = ((int) $item->state === 1) && !$isNotPublishedYet && !$isExpired;
+							$canCorePreview    = $isLivePublished || $canEditGlobal || $canEditState;
+							$canAuthorPreview  = !$canCorePreview && $canEditOwn;
+							$isArticleViewable = $isCatPublished && ($canCorePreview || $canAuthorPreview);
+							$noPreviewTooltip  = '';
+
+							if (!$isCatPublished) {
+								$noPreviewTooltip = Text::_('COM_EDITORARTICLELISTS_PREVIEW_UNPUBLISHED_CATEGORY');
+							} elseif (!$canCorePreview && !$canAuthorPreview) {
+								$noPreviewTooltip = Text::_('COM_EDITORARTICLELISTS_PREVIEW_NO_PERMISSION');
+							}
+
+							$link = '';
 
 							if ($isArticleViewable) {
-								$rawViewRoute = RouteHelper::getArticleRoute($slug, $item->catid, $item->language);
+								// Unified editorial preview route under the active list menu item (/menu-alias/id-alias)
+								$currentMenuId = $activeMenu ? (int) $activeMenu->id : 0;
+								$rawViewRoute  = 'index.php?option=com_editorarticlelists&view=preview&id=' . $slug
+									. ($currentMenuId > 0 ? '&Itemid=' . $currentMenuId : '');
 
-								if ($articleItemid > 0 && !preg_match('/[?&]Itemid=(\d+)/', $rawViewRoute)) {
-									$rawViewRoute .= '&Itemid=' . $articleItemid;
-								} elseif ($articleItemid > 0 && preg_match('/[?&]Itemid=(\d+)/', $rawViewRoute, $viewMatches)) {
-									if ((int) end($viewMatches) === $homeMenuItemid) {
-										$rawViewRoute = preg_replace('/([?&]Itemid=)\d+/', '${1}' . $articleItemid, $rawViewRoute);
-									}
-								}
-
-								// Build controller preview link that saves return URL and menu title in session
 								$sefTargetUrl = Route::_($rawViewRoute, false);
 								$link         = Uri::base(true) . '/index.php?option=com_editorarticlelists&task=display.preview'
 									. '&id=' . (int) $item->id
@@ -276,10 +293,6 @@ if (!$user->guest) {
 							}
 
 							// Check Joomla ACL permissions and consult System - ArticleGuard plugin via onContentBeforeDisplay
-							$asset         = 'com_content.article.' . (int) $item->id;
-							$isOwnArticle  = ((int) $item->created_by === (int) $user->id);
-							$canEditGlobal = $user->authorise('core.edit', $asset);
-							$canEditOwn    = $user->authorise('core.edit.own', $asset) && $isOwnArticle;
 							$baseCanEdit   = $canEditGlobal || $canEditOwn;
 
 							// Select tooltip text for the red cross icon when editing is not permitted
@@ -299,11 +312,22 @@ if (!$user->guest) {
 							// Check if article is checked out (locked) by another user
 							$isCheckedOut = ($item->checked_out && $item->checked_out != $user->id);
 
-							// Publication status icon and tooltip title
-							$stateIcon  = ($item->state == 1)
-								? '<span class="icon-eye text-success" aria-hidden="true"></span>'
-								: '<span class="icon-eye-slash text-warning" aria-hidden="true"></span>';
-							$stateTitle = ($item->state == 1) ? $langPublished : $langUnpublished;
+							// Publication status icon and tooltip title with exact scheduled/expiration date
+							if ((int) $item->state === 0) {
+								$stateIcon  = '<span class="icon-unpublish text-secondary" aria-hidden="true"></span>';
+								$stateTitle = $langUnpublished;
+							} elseif ($isNotPublishedYet) {
+								$publishUpFormatted = HTMLHelper::_('date', $item->publish_up, Text::_('DATE_FORMAT_LC5'));
+								$stateIcon          = '<span class="icon-pending text-warning" aria-hidden="true"></span>';
+								$stateTitle         = htmlspecialchars(Text::sprintf('COM_EDITORARTICLELISTS_STATUS_PENDING_UNTIL', $publishUpFormatted), ENT_QUOTES, 'UTF-8');
+							} elseif ($isExpired) {
+								$publishDownFormatted = HTMLHelper::_('date', $item->publish_down, Text::_('DATE_FORMAT_LC5'));
+								$stateIcon            = '<span class="icon-expired text-secondary" aria-hidden="true"></span>';
+								$stateTitle           = htmlspecialchars(Text::sprintf('COM_EDITORARTICLELISTS_STATUS_EXPIRED_ON', $publishDownFormatted), ENT_QUOTES, 'UTF-8');
+							} else {
+								$stateIcon  = '<span class="icon-publish text-success" aria-hidden="true"></span>';
+								$stateTitle = $langPublished;
+							}
 
 							// Workflow stage name and Bootstrap badge color class
 							$stageName       = '';
@@ -322,14 +346,14 @@ if (!$user->guest) {
 							?>
 
 							<tr class="cat-list-row">
-								<?php // Article title linked to preview (if category is published), otherwise plain text ?>
+								<?php // Article title linked to preview (if category is published and user can preview), otherwise plain text with tooltip ?>
 								<th scope="row" class="list-title">
 									<?php if ($link !== '') : ?>
 										<a href="<?php echo $link; ?>">
 											<?php echo htmlspecialchars($item->title, ENT_QUOTES, 'UTF-8'); ?>
 										</a>
 									<?php else : ?>
-										<span>
+										<span class="text-muted" title="<?php echo htmlspecialchars($noPreviewTooltip, ENT_QUOTES, 'UTF-8'); ?>" style="cursor: help;">
 											<?php echo htmlspecialchars($item->title, ENT_QUOTES, 'UTF-8'); ?>
 										</span>
 									<?php endif; ?>

@@ -3,10 +3,10 @@
 	<name>PKG_EDITORARTICLELISTS</name>
 	<packagename>editorarticlelists</packagename>
 	<author>Marek Gajdziński</author>
-	<creationDate>2026-11-27</creationDate>
+	<creationDate>2026-12-11</creationDate>
 	<copyright>Copyright (C) 2026 Marek Gajdziński. All rights reserved.</copyright>
 	<license>GNU General Public License version 2 or later</license>
-	<version>1.0.0</version>
+	<version>1.0.1</version>
 	<authorEmail>joomlamediaguard@gmail.com</authorEmail>
 	<authorUrl>https://github.com/JoomlaMediaGuard/joomla-editorarticlelists</authorUrl>
 	<packager>Marek Gajdziński</packager>

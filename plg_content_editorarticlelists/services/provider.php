@@ -17,17 +17,16 @@ use Joomla\DI\ServiceProviderInterface;
 use Joomla\Event\DispatcherInterface;
 use MGajdzinski\Plugin\Content\Editorarticlelists\Extension\Editorarticlelists;
 
-
 return new class () implements ServiceProviderInterface {
 	public function register(Container $container): void
 	{
 		$container->set(
 			PluginInterface::class,
 			function (Container $container) {
-				$plugin = new Editorarticlelists(
-					$container->get(DispatcherInterface::class),
-					(array) PluginHelper::getPlugin('content', 'editorarticlelists')
-				);
+				$dispatcher = $container->get(DispatcherInterface::class);
+				$config     = (array) PluginHelper::getPlugin('content', 'editorarticlelists');
+
+				$plugin = new Editorarticlelists($dispatcher, $config);
 				$plugin->setApplication(Factory::getApplication());
 
 				return $plugin;

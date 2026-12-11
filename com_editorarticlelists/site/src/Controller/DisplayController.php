@@ -40,6 +40,7 @@ class DisplayController extends BaseController
 			$this->app->setUserState('com_editorarticlelists.return_url', $returnUrl);
 			$this->app->setUserState('com_editorarticlelists.return_article_id', $articleId);
 			$this->app->setUserState('com_editorarticlelists.return_menu_title', $menuTitle);
+			$this->app->setUserState('com_editorarticlelists.return_is_preview', true);
 		}
 
 		if ($targetUrl !== '' && (str_starts_with($targetUrl, '/') || Uri::isInternal($targetUrl))) {

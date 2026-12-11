@@ -9,27 +9,51 @@
 
 namespace MGajdzinski\Component\Editorarticlelists\Site\Service;
 
-defined('_JEXEC') or die;
+\defined('_JEXEC') or die;
 
 use Joomla\CMS\Application\SiteApplication;
-use Joomla\CMS\Component\Router\RouterView;
-use Joomla\CMS\Component\Router\RouterViewConfiguration;
-use Joomla\CMS\Component\Router\Rules\MenuRules;
-use Joomla\CMS\Component\Router\Rules\NomenuRules;
-use Joomla\CMS\Component\Router\Rules\StandardRules;
+use Joomla\CMS\Component\Router\RouterBase;
 use Joomla\CMS\Menu\AbstractMenu;
 
-class Router extends RouterView
+// Custom SEF Router generating clean /menu-alias/id-alias URLs for article preview
+class Router extends RouterBase
 {
 	public function __construct(SiteApplication $app, AbstractMenu $menu)
 	{
-		$this->registerView(new RouterViewConfiguration('userarticles'));
-		$this->registerView(new RouterViewConfiguration('unpublished'));
-
 		parent::__construct($app, $menu);
+	}
 
-		$this->attachRule(new MenuRules($this));
-		$this->attachRule(new StandardRules($this));
-		$this->attachRule(new NomenuRules($this));
+	// Build clean SEF segments: convert view=preview&id=711:proba-202 into /711-proba-202 under the active list menu item
+	public function build(&$query): array
+	{
+		$segments = [];
+
+		if (isset($query['view'])) {
+			if ($query['view'] === 'preview' && !empty($query['id'])) {
+				$segments[] = str_replace(':', '-', (string) $query['id']);
+				unset($query['view'], $query['id']);
+			} elseif ($query['view'] === 'userarticles' || $query['view'] === 'unpublished') {
+				unset($query['view']);
+			}
+		}
+
+		return $segments;
+	}
+
+	// Parse incoming SEF segment /711-proba-202 back into view=preview&id=711
+	public function parse(&$segments): array
+	{
+		$vars = [];
+
+		if (!empty($segments)) {
+			$segment = array_shift($segments);
+
+			if (preg_match('/^(\d+)(?:-.+)?$/', $segment, $matches)) {
+				$vars['view'] = 'preview';
+				$vars['id']   = (int) $matches[1];
+			}
+		}
+
+		return $vars;
 	}
 }
