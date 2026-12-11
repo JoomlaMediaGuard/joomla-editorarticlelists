@@ -25,7 +25,4 @@
 		</files>
 	</administration>
 
-	<updateservers>
-		<server type="extension" priority="1" name="EditorArticleLists Updates">https://github.com/JoomlaMediaGuard/joomla-editorarticlelists/releases/latest/download/com_editorarticlelists.zip</server>
-	</updateservers>
 </extension>
