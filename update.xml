@@ -18,7 +18,7 @@
         <maintainer>Marek Gajdziński</maintainer>
         <maintainerurl>https://github.com/JoomlaMediaGuard</maintainerurl>
         <targetplatform name="joomla" version="4.[01234]" />
-        <php_minimum>8.1.0</php_minimum>
+        <php_minimum>7.4.0</php_minimum>
     </update>
     <update>
         <name>Editor Article Lists Package</name>
