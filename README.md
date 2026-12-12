@@ -1,6 +1,6 @@
-# Editor Article Lists (`pkg_editorarticlelists`) for Joomla 4, 5 & 6
+# Editor Article Lists (`pkg_editorarticlelists`) for Joomla 5 & 6
 
-A frontend editorial extension bundle for **Joomla 4, 5, and 6** that lets writers and editors review their own work and sitewide unpublished drafts in clean tables, inspect full editorial metadata in a dedicated preview before publishing, and return smoothly to their filtered list view.
+A frontend editorial extension bundle for **Joomla 5, and 6** that lets writers and editors review their own work and sitewide unpublished drafts in clean tables, inspect full editorial metadata in a dedicated preview before publishing, and return smoothly to their filtered list view.
 
 ---
 
@@ -27,14 +27,14 @@ The installation package (`pkg_editorarticlelists.zip`) installs and updates two
 * **Editorial Details Card** — displays category (including unpublished category warning), access level, workflow stage, author, creation/modification/publish up/publish down dates, hits, featured flag, editorial note (`note`), custom fields, tags, and article links (`URL A/B/C`).
 * **Smart Edit & Checkout Lock Indicator** — shows a direct **Edit** link when the user has permission to edit the article, or a **Checked Out** lock badge with a tooltip showing who checked out the article and when.
 * **Filtering, Sorting & Pagination** — filter by status, category, author, or search keyword; sort by columns; and keep exact list state when returning from preview or edit mode.
-* **Joomla 4, 5 & 6 Native Architecture** — built with modern Joomla MVC, namespaced PHP 8.1+ classes, Bootstrap 5 markup, and WebAssetManager.
+* **Joomla 5 & 6 Native Architecture** — built with modern Joomla MVC, namespaced PHP 8.1+ classes, Bootstrap 5 markup, and WebAssetManager.
 * **Bilingual Support** — includes full English (`en-GB`) and Polish (`pl-PL`) language packs.
 
 ---
 
 ## Requirements
 
-* **Joomla:** 4.x, 5.x, or 6.x
+* **Joomla:** 5.x, or 6.x
 * **PHP:** 8.1.0 or newer
 * **Database:** MySQL 8.0.13+ / MariaDB 10.4+ / PostgreSQL 12.0+
 

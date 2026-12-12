@@ -1,6 +1,6 @@
-# Editor Article Lists (`pkg_editorarticlelists`) dla Joomla 4, 5 i 6
+# Editor Article Lists (`pkg_editorarticlelists`) dla Joomla 5 i 6
 
-Pakiet rozszerzeń redakcyjnych na front witryny dla **Joomla 4, 5 i 6**, umożliwiający autorom oraz redaktorom przeglądanie własnych artykułów i nieopublikowanych szkiców z całego serwisu w przejrzystych tabelach, sprawdzanie pełnych metadanych redakcyjnych w dedykowanym podglądzie przed publikacją oraz wygodny powrót do przefiltrowanej listy.
+Pakiet rozszerzeń redakcyjnych na front witryny dla **Joomla 5 i 6**, umożliwiający autorom oraz redaktorom przeglądanie własnych artykułów i nieopublikowanych szkiców z całego serwisu w przejrzystych tabelach, sprawdzanie pełnych metadanych redakcyjnych w dedykowanym podglądzie przed publikacją oraz wygodny powrót do przefiltrowanej listy.
 
 ---
 
@@ -27,14 +27,14 @@ Pakiet instalacyjny (`pkg_editorarticlelists.zip`) instaluje i aktualizuje jedno
 * **Karta szczegółów redakcyjnych** — prezentuje kategorię (wraz z ostrzeżeniem, gdy kategoria jest nieopublikowana), poziom dostępu, etap obiegu pracy (workflow), autora, daty utworzenia, modyfikacji, rozpoczęcia i zakończenia publikacji, liczbę odsłon, status wyróżnienia, notatkę redakcyjną (`note`), pola dodatkowe (Custom Fields), tagi oraz łącza artykułu (`URL A/B/C`).
 * **Inteligentny przycisk edycji i wskaźnik blokady** — wyświetla link **Dostosuj** (`JGLOBAL_EDIT`), gdy użytkownik może edytować artykuł, lub ikonę kłódki **Zablokowane** z dymkiem informującym, kto i kiedy otworzył artykuł do edycji.
 * **Filtrowanie, sortowanie i paginacja** — filtrowanie po statusie, kategorii, autorze i frazie wyszukiwania, sortowanie po kolumnach oraz pełne zachowanie stanu listy po powrocie z podglądu lub edycji.
-* **Natywna architektura Joomla 4, 5 i 6** — nowoczesne MVC Joomli, przestrzenie nazw PHP 8.1+, Bootstrap 5 oraz WebAssetManager.
+* **Natywna architektura Joomla 5 i 6** — nowoczesne MVC Joomli, przestrzenie nazw PHP 8.1+, Bootstrap 5 oraz WebAssetManager.
 * **Pełne wsparcie językowe** — zawiera kompletne pliki językowe dla języka polskiego (`pl-PL`) oraz angielskiego (`en-GB`).
 
 ---
 
 ## Wymagania
 
-* **Joomla:** 4.x, 5.x lub 6.x
+* **Joomla:** 5.x lub 6.x
 * **PHP:** 8.1.0 lub nowszy
 * **Baza danych:** MySQL 8.0.13+ / MariaDB 10.4+ / PostgreSQL 12.0+
 
