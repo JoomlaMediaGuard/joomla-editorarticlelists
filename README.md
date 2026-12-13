@@ -84,6 +84,7 @@ The installation package (`pkg_editorarticlelists.zip`) installs and updates two
 
 ### Interactive Status & Checkout Tooltips
 ![Status Tooltips](docs/images/info-on-list.gif)
+
 *Hovering over each publication and checkout icon reveals exact publish-up/publish-down dates and checkout lock details.*
 
 ### Return Button Plugin Settings

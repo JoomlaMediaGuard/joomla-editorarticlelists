@@ -84,6 +84,7 @@ Pakiet instalacyjny (`pkg_editorarticlelists.zip`) instaluje i aktualizuje jedno
 
 ### Interaktywne dymki statusów i blokad
 ![Interaktywne dymki statusów](docs/images/info-on-list.gif)
+
 *Najechanie kursorem na ikony publikacji oraz blokady wyświetla dokładne daty rozpoczęcia/zakończenia publikacji oraz szczegóły blokady edycji.*
 
 ### Ustawienia wtyczki przycisku powrotu
