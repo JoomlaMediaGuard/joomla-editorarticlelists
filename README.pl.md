@@ -68,6 +68,30 @@ Pakiet instalacyjny (`pkg_editorarticlelists.zip`) instaluje i aktualizuje jedno
 
 ---
 
+## 📸 Zrzuty ekranu
+
+### Widok listy „Twoje artykuły”
+![Widok listy Twoje artykuły](docs/images/your-articles-list.png)
+*Umożliwia autorom sortowanie oraz przeglądanie wszystkich własnych artykułów w serwisie wraz z ikonami stanu: Opublikowany, Oczekujący, Nieopublikowany, Wygasły, Zablokowany przez innego użytkownika oraz Zablokowany przeze mnie.*
+
+### Widok listy „Nieopublikowane”
+![Widok listy Nieopublikowane](docs/images/unpublished-list.png)
+*Umożliwia redaktorom i wydawcom sortowanie oraz przeglądanie wszystkich nieopublikowanych artykułów w serwisie. Zestawienie nie obejmuje artykułów już zaakceptowanych do publikacji (status „Opublikowane”), ale oczekujących na wyznaczoną datę publikacji lub już wygasłych.*
+
+### Podgląd redakcyjny artykułu i karta szczegółów
+![Podgląd redakcyjny artykułu](docs/images/article-preview.png)
+*Przeglądanie nieopublikowanych lub zaplanowanych szkiców bezpośrednio na froncie witryny wraz z kartą szczegółów redakcyjnych, polami dodatkowymi, łączami artykułu, tagami oraz statusem edycji/blokady.*
+
+### Interaktywne dymki statusów i blokad
+![Interaktywne dymki statusów](docs/images/info-on-list.gif)
+*Najechanie kursorem na ikony publikacji oraz blokady wyświetla dokładne daty rozpoczęcia/zakończenia publikacji oraz szczegóły blokady edycji.*
+
+### Ustawienia wtyczki przycisku powrotu
+![Ustawienia wtyczki](docs/images/administration.png)
+*Konfiguracja miejsca wyświetlania automatycznego przycisku „Powrót do listy” (nad, pod lub nad i pod artykułem) z wbudowanymi opisami pomocy.*
+
+---
+
 ## 📁 Struktura repozytorium
 
 ```text

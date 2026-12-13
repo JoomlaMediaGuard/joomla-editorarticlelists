@@ -68,6 +68,30 @@ The installation package (`pkg_editorarticlelists.zip`) installs and updates two
 
 ---
 
+## 📸 Screenshots
+
+### Your Articles List View
+![Your Articles List](docs/images/your-articles-list.png)
+*Allows authors to sort and review all of their own articles across the site, complete with status icons for Published, Pending, Unpublished, Expired, Checked Out by another user, and Checked Out by me.*
+
+### Unpublished Articles List View
+![Unpublished Articles List](docs/images/unpublished-list.png)
+*Allows editors and publishers to sort and review all unpublished drafts across the site. Articles already approved for publication (Published status) that are scheduled for a future date or have already expired are excluded from this list.*
+
+### Editorial Article Preview & Metadata Card
+![Editorial Article Preview](docs/images/article-preview.png)
+*Inspect unpublished or scheduled drafts directly on the frontend with the full Editorial Details metadata card, custom fields, article links, tags, and inline Edit/Lock controls.*
+
+### Interactive Status & Checkout Tooltips
+![Status Tooltips](docs/images/info-on-list.gif)
+*Hovering over each publication and checkout icon reveals exact publish-up/publish-down dates and checkout lock details.*
+
+### Return Button Plugin Settings
+![Plugin Settings](docs/images/administration.png)
+*Configure where the automatic "Back to list" button appears (above, below, or both) with built-in inline help descriptions.*
+
+---
+
 ## 📁 Repository Structure
 
 ```text
