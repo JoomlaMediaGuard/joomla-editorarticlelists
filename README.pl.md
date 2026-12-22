@@ -1,70 +1,66 @@
-# Editor Article Lists (`pkg_editorarticlelists`) dla Joomla 5 i 6
+# Editor Article Lists (`com_editorarticlelists`) dla Joomla 5 i 6
 
-Pakiet rozszerzeń redakcyjnych na front witryny dla **Joomla 5 i 6**, umożliwiający autorom oraz redaktorom przeglądanie własnych artykułów i nieopublikowanych szkiców z całego serwisu w przejrzystych tabelach, sprawdzanie pełnych metadanych redakcyjnych w dedykowanym podglądzie przed publikacją oraz wygodny powrót do przefiltrowanej listy.
+**Język:** Polski | [English](README.md)
+Samodzielny komponent redakcyjny na front witryny dla **Joomla 5 i 6**, który umożliwia autorom oraz redaktorom przeglądanie własnych tekstów i nieopublikowanych szkiców z całej witryny w przejrzystych tabelach, sprawdzanie pełnych metadanych redakcyjnych w dedykowanym widoku podglądu przed publikacją oraz wygodny powrót do przefiltrowanej listy.
 
----
-
-## Zawartość pakietu
-
-Pakiet instalacyjny (`pkg_editorarticlelists.zip`) instaluje i aktualizuje jednocześnie dwa rozszerzenia:
-
-1. **Komponent (`com_editorarticlelists`)** — udostępnia dwa widoki pozycji menu na froncie oraz dedykowany widok podglądu redakcyjnego:
-   * **Nieopublikowane** — wyświetla nieopublikowane, oczekujące na publikację oraz wygasłe artykuły z całej witryny (lub wybranych kategorii) dla redaktorów i wydawców.
-   * **Twoje artykuły** — wyświetla wszystkie artykuły utworzone przez aktualnie zalogowanego użytkownika niezależnie od ich statusu publikacji.
-   * **Podgląd redakcyjny artykułu (`preview`)** — wbudowany widok podglądu na froncie witryny, który wyświetla dowolny artykuł (w tym nieopublikowane, oczekujące, wygasłe lub nieprzypisane do pozycji menu szkice) wraz z pełnymi metadanymi redakcyjnymi, polami dodatkowymi, tagami, łączami, statusem edycji/blokady oraz przyciskiem powrotu.
-2. **Wtyczka treści (`plg_content_editorarticlelists`)** — automatycznie dodaje przycisk **Powrót do listy** po przejściu z listy redakcyjnej do artykułu i zachowuje aktywne filtry, wyszukiwanie, sortowanie oraz paginację.
+> **Migracja z pakietu `v1.0.x`:** Począwszy od wersji `1.1.0`, rozszerzenie Editor Article Lists jest dystrybuowane jako samodzielny komponent (`com_editorarticlelists`). Jeśli wcześniej zainstalowałeś pakiet `pkg_editorarticlelists`, najpierw odinstaluj stary pakiet, a dopiero potem zainstaluj archiwum `com_editorarticlelists.zip`.
 
 ---
 
-## Najważniejsze funkcje
+## Główne funkcje
 
-* **4 ikony statusu publikacji z dokładnymi datami** — wyraźnie rozróżniają:
-  * **Nieopublikowany** (`state = 0`)
-  * **Oczekujący na publikację** (`state = 1` z przyszłą datą `publish_up` wyświetlaną w dymku)
-  * **Opublikowany** (`state = 1` aktualnie widoczny)
-  * **Wygasły** (`state = 1` z przeszłą datą `publish_down` wyświetlaną w dymku)
-* **Wbudowany podgląd redakcyjny** — otwiera nieopublikowane, oczekujące, wygasłe lub osierocone artykuły bezpośrednio z listy bez konieczności tworzenia ukrytych pozycji menu i bez błędów 404/403 dla autorów z uprawnieniem `core.edit.own`.
-* **Karta szczegółów redakcyjnych** — prezentuje kategorię (wraz z ostrzeżeniem, gdy kategoria jest nieopublikowana), poziom dostępu, etap obiegu pracy (workflow), autora, daty utworzenia, modyfikacji, rozpoczęcia i zakończenia publikacji, liczbę odsłon, status wyróżnienia, notatkę redakcyjną (`note`), pola dodatkowe (Custom Fields), tagi oraz łącza artykułu (`URL A/B/C`).
-* **Inteligentny przycisk edycji i wskaźnik blokady** — wyświetla link **Dostosuj** (`JGLOBAL_EDIT`), gdy użytkownik może edytować artykuł, lub ikonę kłódki **Zablokowane** z dymkiem informującym, kto i kiedy otworzył artykuł do edycji.
-* **Filtrowanie, sortowanie i paginacja** — filtrowanie po statusie, kategorii, autorze i frazie wyszukiwania, sortowanie po kolumnach oraz pełne zachowanie stanu listy po powrocie z podglądu lub edycji.
-* **Natywna architektura Joomla 5 i 6** — nowoczesne MVC Joomli, przestrzenie nazw PHP 8.1+, Bootstrap 5 oraz WebAssetManager.
-* **Pełne wsparcie językowe** — zawiera kompletne pliki językowe dla języka polskiego (`pl-PL`) oraz angielskiego (`en-GB`).
+- **Widok „Twoje artykuły” (`Your Articles`)** — wyświetla wszystkie artykuły utworzone przez aktualnie zalogowanego użytkownika niezależnie od stanu ich publikacji (opublikowane, oczekujące, nieopublikowane, wygasłe).
+- **Widok „Nieopublikowane” (`Unpublished`)** — wyświetla nieopublikowane szkice z całej witryny (lub wybranych kategorii) dla redaktorów i wydawców.
+- **4 wskaźniki stanu publikacji z dokładnymi datami** — wyraźnie rozróżnia:
+  - **Nieopublikowany** (`state = 0`)
+  - **Oczekujący / Zaplanowany** (`state = 1` z przyszłą datą `publish_up`, wyświetlający zaplanowaną datę publikacji)
+  - **Opublikowany** (`state = 1`, aktualnie widoczny na stronie)
+  - **Wygasły** (`state = 1` z minioną datą `publish_down`, wyświetlający datę wygaśnięcia)
+- **Wbudowany widok podglądu redakcyjnego (`preview`)** — otwiera nieopublikowane, zaplanowane, wygasłe lub nieprzypisane do kategorii artykuły bezpośrednio z listy, bez konieczności tworzenia ukrytych pozycji menu oraz bez błędów `404`/`403` dla autorów posiadających uprawnienie `core.edit.own`.
+- **Karta szczegółów redakcyjnych (`Editorial Details`)** — prezentuje kategorię (wraz z ostrzeżeniem o nieopublikowanej kategorii), poziom dostępu, etap przepływu pracy (Workflow), autora, daty utworzenia, modyfikacji, rozpoczęcia i zakończenia publikacji, liczbę odsłon, wyróżnienie, notatkę redakcyjną (`note`), pola dodatkowe (Custom Fields), tagi oraz powiązane łącza artykułu (`URL A/B/C`).
+- **Inteligentny wskaźnik edycji i blokady (`Checked Out`)** — wyświetla bezpośredni link **Dostosuj**, gdy użytkownik ma uprawnienia do edycji artykułu, lub plakietkę blokady **Pobrany / Zablokowany** z dymkiem informującym, kto i kiedy pobrał artykuł do edycji.
+- **Wbudowany przycisk powrotu do listy** — automatycznie przywraca aktywne filtry listy, wyszukiwaną frazę, sortowanie oraz numer strony po powrocie z podglądu lub edycji artykułu.
+- **Filtrowanie, sortowanie i stronicowanie** — filtrowanie według stanu, kategorii, autora lub słowa kluczowego, sortowanie po kolumnach oraz pełne zachowanie stanu listy.
+- **Natywna architektura Joomla 5 i 6** — zbudowany w oparciu o nowoczesne wzorce MVC Joomli, przestrzenie nazw PHP 8.1+, znaczniki Bootstrap 5 oraz `WebAssetManager`.
+- **Dwujęzyczne wsparcie** — zawiera pełne pakiety językowe w języku angielskim (`en-GB`) oraz polskim (`pl-PL`).
 
 ---
 
 ## Wymagania
 
-* **Joomla:** 5.x lub 6.x
-* **PHP:** 8.1.0 lub nowszy
-* **Baza danych:** MySQL 8.0.13+ / MariaDB 10.4+ / PostgreSQL 12.0+
+- **Joomla:** 5.x lub 6.x
+- **PHP:** 8.1.0 lub nowsza
+- **Baza danych:** MySQL 8.0.13+ / MariaDB 10.4+ / PostgreSQL 12.0+
 
 ---
 
 ## 🚀 Instalacja
 
-1. Pobierz najnowszą paczkę `pkg_editorarticlelists.zip` ze strony [GitHub Releases](https://github.com/JoomlaMediaGuard/joomla-editorarticlelists/releases/latest/download/pkg_editorarticlelists.zip).
-2. W panelu administracyjnym Joomli przejdź do **System → Instalacje → Rozszerzenia**.
-3. Wgraj i zainstaluj plik `pkg_editorarticlelists.zip`.
-4. Komponent `com_editorarticlelists` oraz wtyczka `plg_content_editorarticlelists` zostaną zainstalowane automatycznie, a wtyczka przycisku powrotu zostanie od razu włączona.
+1. Pobierz najnowsze archiwum `com_editorarticlelists.zip` z sekcji [GitHub Releases](https://github.com/JoomlaMediaGuard/joomla-editorarticlelists/releases/latest/download/com_editorarticlelists.zip).
+2. W panelu administracyjnym Joomli przejdź do **System → Instalacja → Rozszerzenia**.
+3. Prześlij i zainstaluj plik `com_editorarticlelists.zip`.
 
 ---
 
 ## ⚙️ Konfiguracja
 
-### 1. Utworzenie pozycji menu we front-endzie
-1. Przejdź do **Menu → [Twoje menu redakcyjne / użytkownika] → Utwórz nową pozycję menu**.
-2. Kliknij **Wybierz** przy polu *Typ pozycji menu* i rozwiń sekcję **Editor Article Lists**.
-3. Wybierz odpowiedni widok:
-   * **Twoje artykuły** — dla autorów zarządzających własnymi tekstami.
-   * **Nieopublikowane** — dla redaktorów i wydawców sprawdzających oczekujące artykuły.
-4. Ustaw **Dostęp** na **Rejestrowany** (lub własną grupę Autorów/Redaktorów) i zapisz.
+### 1. Utwórz pozycje menu na froncie witryny
 
-### 2. Konfiguracja położenia przycisku powrotu (opcjonalnie)
-1. Przejdź do **System → Zarządzanie → Dodatki** i otwórz dodatek **Artykuły - Przycisk powrotu Editor Article Lists** (`plg_content_editorarticlelists`).
-2. W polu **Pozycja przycisku** wybierz miejsce wyświetlania przycisku w podglądzie artykułu:
-   * **Nad i pod artykułem** *(domyślnie)*
-   * **Nad artykułem**
-   * **Pod artykułem**
+1. Przejdź do **Menu → [Twoje menu redakcyjne / użytkownika] → Utwórz nową pozycję menu**.
+2. Kliknij **Wybierz** obok pola *Typ pozycji menu* i rozwiń sekcję **Editor Article Lists**.
+3. Wybierz odpowiedni widok:
+   - **Twoje artykuły** (`Your Articles`) — dla autorów zarządzających własnymi tekstami.
+   - **Nieopublikowane** (`Unpublished`) — dla redaktorów i wydawców przeglądających oczekujące artykuły.
+4. Ustaw **Dostęp** na **Rejestrowany** (lub własną grupę Autorów/Redaktorów) i zapisz pozycję menu.
+
+### 2. Skonfiguruj położenie przycisku powrotu (opcjonalnie)
+
+1. Otwórz utworzoną pozycję menu **Twoje artykuły** lub **Nieopublikowane** w **Menu → [Twoje menu]** i przejdź na zakładkę **Ustawienia podglądu** (`Preview Settings`).
+2. W polu **Położenie przycisku powrotu** wybierz miejsce, w którym przycisk powrotu ma być wyświetlany w widoku podglądu artykułu:
+   - **Nad i pod artykułem** *(domyślnie)*
+   - **Nad artykułem**
+   - **Pod artykułem**
+3. Zapisz pozycję menu.
 
 ---
 
@@ -72,94 +68,94 @@ Pakiet instalacyjny (`pkg_editorarticlelists.zip`) instaluje i aktualizuje jedno
 
 ### Widok listy „Twoje artykuły”
 ![Widok listy Twoje artykuły](docs/images/your-articles-list.png)
-*Umożliwia autorom sortowanie oraz przeglądanie wszystkich własnych artykułów w serwisie wraz z ikonami stanu: Opublikowany, Oczekujący, Nieopublikowany, Wygasły, Zablokowany przez innego użytkownika oraz Zablokowany przeze mnie.*
+*Pozwala autorom sortować i przeglądać wszystkie własne artykuły w witrynie wraz z ikonami stanu: Opublikowany, Oczekujący, Nieopublikowany, Wygasły, Pobrany przez innego użytkownika oraz Pobrany przeze mnie.*
 
 ### Widok listy „Nieopublikowane”
 ![Widok listy Nieopublikowane](docs/images/unpublished-list.png)
-*Umożliwia redaktorom i wydawcom sortowanie oraz przeglądanie wszystkich nieopublikowanych artykułów w serwisie. Zestawienie nie obejmuje artykułów już zaakceptowanych do publikacji (status „Opublikowane”), ale oczekujących na wyznaczoną datę publikacji lub już wygasłych.*
+*Pozwala redaktorom i wydawcom sortować oraz przeglądać wszystkie nieopublikowane szkice w witrynie. Artykuły już zatwierdzone do publikacji (stan Opublikowany), które są zaplanowane na przyszłą datę lub wygasły, nie są wyświetlane na tej liście.*
 
 ### Podgląd redakcyjny artykułu i karta szczegółów
 ![Podgląd redakcyjny artykułu](docs/images/article-preview.png)
-*Przeglądanie nieopublikowanych lub zaplanowanych szkiców bezpośrednio na froncie witryny wraz z kartą szczegółów redakcyjnych, polami dodatkowymi, łączami artykułu, tagami oraz statusem edycji/blokady.*
+*Podgląd nieopublikowanych lub zaplanowanych szkiców bezpośrednio na froncie witryny z pełną kartą Szczegółów redakcyjnych, polami dodatkowymi, łączami artykułu, tagami oraz przyciskami Edycji/Blokady.*
 
-### Interaktywne dymki statusów i blokad
-![Interaktywne dymki statusów](docs/images/info-on-list.gif)
+### Interaktywne podpowiedzi stanu i blokady edycji
+![Interaktywne podpowiedzi stanu](docs/images/info-on-list.gif)
+*Najechanie kursorem na ikonę stanu publikacji lub blokady wyświetla dokładne daty rozpoczęcia/zakończenia publikacji oraz szczegóły zablokowania artykułu.*
 
-*Najechanie kursorem na ikony publikacji oraz blokady wyświetla dokładne daty rozpoczęcia/zakończenia publikacji oraz szczegóły blokady edycji.*
+### Wybór typu pozycji menu
+![Wybór typu pozycji menu](docs/images/admin-articles-editorial-lists.png)
+*Lista typów pozycji menu z widokami **Artykuły - listy redakcyjne** udostępnianymi przez komponent **Editor Article Lists**.*
 
-### Ustawienia wtyczki przycisku powrotu
-![Ustawienia wtyczki](docs/images/administration.png)
-*Konfiguracja miejsca wyświetlania automatycznego przycisku „Powrót do listy” (nad, pod lub nad i pod artykułem) z wbudowanymi opisami pomocy.*
+### Karta „Szczegóły” konfiguracji pozycji menu
+![Karta Szczegóły pozycji menu](docs/images/admin-menu-item-details-type.png)
+*Karta **Szczegóły** podczas konfiguracji pozycji menu **Artykuły zalogowanego użytkownika - lista**.*
+
+### Ustawienia położenia przycisku powrotu
+![Ustawienia położenia przycisku powrotu](docs/images/admin-menu-item-preview-settings.png)
+*Wybór położenia przycisku powrotu (**Nad i pod artykułem**, **Nad artykułem** lub **Pod artykułem**) na karcie **Ustawienia podglądu** w opcjach pozycji menu.*
 
 ---
 
 ## 📁 Struktura repozytorium
 
 ```text
-joomla-editorarticlelists/
-├── com_editorarticlelists/                 # Pliki źródłowe komponentu
-│   ├── admin/
-│   │   ├── language/                       # Pliki językowe zaplecza (en-GB, pl-PL)
-│   │   └── services/
-│   │       └── provider.php                # Dostawca usług DI
-│   ├── site/
-│   │   ├── language/                       # Pliki językowe frontu (en-GB, pl-PL)
-│   │   ├── src/
-│   │   │   ├── Controller/
-│   │   │   │   └── DisplayController.php   # Główny kontroler widoków frontu
-│   │   │   ├── Service/
-│   │   │   │   └── Router.php              # Router przyjaznych adresów SEF
-│   │   │   └── View/
-│   │   │       ├── Preview/
-│   │   │       │   └── HtmlView.php        # Widok podglądu redakcyjnego artykułu
-│   │   │       ├── Unpublished/
-│   │   │       │   └── HtmlView.php        # Widok nieopublikowanych artykułów
-│   │   │       └── Yourarticles/
-│   │   │           └── HtmlView.php        # Widok artykułów zalogowanego autora
-│   │   └── tmpl/
-│   │       ├── preview/
-│   │       │   └── default.php             # Szablon podglądu redakcyjnego artykułu
-│   │       ├── unpublished/
-│   │       │   ├── default.php             # Szablon tabeli nieopublikowanych artykułów
-│   │       │   └── default.xml             # Definicja pozycji menu
-│   │       └── yourarticles/
-│   │           ├── default.php             # Szablon tabeli artykułów zalogowanego autora
-│   │           └── default.xml             # Definicja pozycji menu
-│   └── editorarticlelists.xml              # Manifest komponentu
-├── plg_content_editorarticlelists/         # Pliki źródłowe wtyczki przycisku powrotu
-│   ├── language/                           # Pliki językowe wtyczki (en-GB, pl-PL)
-│   ├── services/
-│   │   └── provider.php                    # Dostawca usług DI
-│   ├── src/
-│   │   └── Extension/
-│   │       └── Editorarticlelists.php      # Klasa zdarzeń wtyczki treści
-│   └── editorarticlelists.xml              # Manifest wtyczki
-├── language/                               # Pliki językowe pakietu (en-GB, pl-PL)
-├── packages/                               # Archiwa ZIP podrozszerzeń pakietu
-│   ├── com_editorarticlelists.zip
-│   └── plg_content_editorarticlelists.zip
-├── LICENSE                                 # Licencja GNU General Public License v2.0
-├── pkg_editorarticlelists.xml                # Główny manifest pakietu
-├── README.md                               # Dokumentacja w języku angielskim
-├── README.pl.md                            # Dokumentacja w języku polskim
-├── script.php                              # Skrypt instalatora pakietu (automatycznie włącza wtyczkę)
-└── update.xml                              # Manifest serwera aktualizacji Joomla
-```
 
+joomla-editorarticlelists/
+├── admin/ — Pliki zaplecza komponentu
+│   ├── language/ — Pliki językowe zaplecza (en-GB, pl-PL)
+│   │   ├── en-GB/com_editorarticlelists.sys.ini — Angielskie etykiety typów pozycji menu i ustawień podglądu
+│   │   ├── pl-PL/com_editorarticlelists.sys.ini — Polskie etykiety typów pozycji menu i ustawień podglądu
+│   └── services/provider.php — Dostawca usług wstrzykiwania zależności (DI)
+├── site/ — Pliki frontowe komponentu
+│   ├── language/
+│   │   ├── en-GB/com_editorarticlelists.ini — Angielskie tłumaczenia interfejsu frontowego
+│   │   ├── pl-PL/com_editorarticlelists.ini — Polskie tłumaczenia interfejsu frontowego
+│   ├── src/
+│   │   ├── Controller/DisplayController.php — Główny kontroler widoków frontowych
+│   │   ├── Service/Router.php — Router przyjaznych adresów URL (SEF)
+│   │   ├── View/ — Klasy trzech widoków komponentu 
+│   │   │       ├── Preview/HtmlView.php — Widok podglądu redakcyjnego artykułu
+│   │   │       ├── Unpublished/HtmlView.php — Widok listy nieopublikowanych artykułów z całej witryny
+│   │   │       ├── Yourarticles/HtmlView.php — Widok listy własnych artykułów zalogowanego autora
+│   ├── tmpl/ — Szablony komponentu
+│   │   ├── preview/
+│   │   │       ├── default.php — Szablon widoku podglądu redakcyjnego
+│   │   ├── unpublished/
+│   │   │       ├── default.php — Szablon tabeli nieopublikowanych artykułów
+│   │   │       ├── default.xml — Definicja typu pozycji menu dla widoku nieopublikowanych
+│   │   ├── yourarticles/
+│   │   │       ├── default.php — Szablon tabeli własnych artykułów autora
+│   │   │       ├── default.xml — Definicja typu pozycji menu dla widoku własnych artykułów
+├── docs/images/ — Zrzuty ekranu i obrazy do dokumentacji
+├── editorarticlelists.xml — Główny manifest komponentu
+├── LICENSE — Licencja GNU General Public License v2.0
+├── README.md — Dokumentacja w języku angielskim
+├── README.pl.md — Dokumentacja w języku polskim
+└── update.xml — Manifest serwera aktualizacji Joomli
+
+```
 ---
 
 ## Historia zmian (Changelog)
 
+### v1.1.0 (Grudzień 2026)
+
+- **Zmieniono:** Przekształcono rozszerzenie z wieloelementowego pakietu (`pkg_editorarticlelists`) w lekki, samodzielny komponent (`com_editorarticlelists`) z wbudowaną obsługą przycisku powrotu.
+- **Zmieniono:** Przeniesiono ustawienie **Położenie przycisku powrotu** (*Nad i pod artykułem*, *Nad artykułem*, *Pod artykułem*) bezpośrednio na zakładkę **Ustawienia podglądu** w opcjach każdej pozycji menu.
+- **Usunięto:** Usunięto towarzyszący dodatek treści `plg_content_editorarticlelists`.
+
 ### v1.0.1 (Grudzień 2026)
-* **Nowość:** Dodano dedykowany widok **podglądu redakcyjnego artykułu** (`preview`), umożliwiający autorom i redaktorom podgląd nieopublikowanych, oczekujących, wygasłych oraz nieprzypisanych do menu artykułów bez konieczności tworzenia ukrytych pozycji menu.
-* **Nowość:** Dodano kartę **Szczegóły redakcyjne** w widoku podglądu prezentującą status kategorii, poziom dostępu, etap workflow, autora, komplet dat publikacji, odsłony, wyróżnienie, notatkę redakcyjną (`note`), pola dodatkowe, tagi oraz łącza artykułu.
-* **Nowość:** Dodano wskaźnik blokady **Zablokowane** z dymkiem zawierającym imię i nazwisko blokującego użytkownika oraz datę blokady, gdy artykuł jest otwarty do edycji przez innego redaktora.
-* **Ulepszenie:** Rozszerzono ikony stanu publikacji do 4 wyraźnych stanów (**Nieopublikowany**, **Oczekujący** z datą `publish_up`, **Opublikowany** oraz **Wygasły** z datą `publish_down`).
-* **Ulepszenie:** Wyrównano przycisk **Dostosuj** / **Zablokowane** w jednej linii z etykietami stanu pod tytułem artykułu.
-* **Poprawka:** Usunięto we wtyczce (`plg_content_editorarticlelists`) przyczynę wyświetlania ostrzeżenia na liście rozszerzeń na zapleczu Joomli.
+
+- **Nowość:** Dodano dedykowany widok podglądu redakcyjnego na froncie (`preview`), umożliwiający autorom i redaktorom podgląd nieopublikowanych, zaplanowanych, wygasłych oraz nieprzypisanych do kategorii artykułów bez konieczności tworzenia ukrytych pozycji menu.
+- **Nowość:** Dodano kartę **Szczegóły redakcyjne** w trybie podglądu, prezentującą status kategorii, poziom dostępu, etap przepływu pracy, autora, wszystkie daty cyklu życia artykułu, odsłony, status wyróżnienia, notatkę redakcyjną (`note`), pola dodatkowe, tagi oraz powiązane łącza.
+- **Nowość:** Dodano wskaźnik blokady **Pobrany / Zablokowany** z dymkiem pokazującym nazwę redaktora oraz datę i godzinę pobrania artykułu.
+- **Ulepszono:** Rozbudowano ikony stanu publikacji do 4 wyraźnych stanów (**Nieopublikowany**, **Oczekujący** z datą `publish_up`, **Opublikowany** oraz **Wygasły** z datą `publish_down`).
+- **Ulepszono:** Wyrównano przycisk **Dostosuj** / **Zablokowany** estetycznie obok plakietek stanu pod tytułem artykułu.
+- **Poprawiono:** Rozwiązano ostrzeżenie menedżera rozszerzeń w manifeście/metadanych dodatku treści (`plg_content_editorarticlelists`).
 
 ### v1.0.0
-* Pierwsze wydanie pakietu `pkg_editorarticlelists` (`com_editorarticlelists` + `plg_content_editorarticlelists`).
+
+- Pierwsze wydanie pakietu `pkg_editorarticlelists` (`com_editorarticlelists` + `plg_content_editorarticlelists`).
 
 ---
 

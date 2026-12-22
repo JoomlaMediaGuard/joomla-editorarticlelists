@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<metadata>
+	<layout title="COM_EDITORARTICLELISTS_UNPUBLISHED_VIEW_DEFAULT_TITLE" option="COM_EDITORARTICLELISTS_UNPUBLISHED_VIEW_DEFAULT_TITLE">
+		<message>
+			<![CDATA[COM_EDITORARTICLELISTS_UNPUBLISHED_VIEW_DEFAULT_DESC]]>
+		</message>
+	</layout>
+
+	<fields name="params">
+		<fieldset name="basic" label="COM_EDITORARTICLELISTS_MENU_PARAMS_LABEL">
+			<field
+				name="button_position"
+				type="list"
+				label="COM_EDITORARTICLELISTS_FIELD_BUTTON_POSITION_LABEL"
+				description="COM_EDITORARTICLELISTS_FIELD_BUTTON_POSITION_DESC"
+				default="both"
+			>
+				<option value="both">COM_EDITORARTICLELISTS_OPTION_BOTH</option>
+				<option value="above">COM_EDITORARTICLELISTS_OPTION_ABOVE</option>
+				<option value="below">COM_EDITORARTICLELISTS_OPTION_BELOW</option>
+			</field>
+		</fieldset>
+	</fields>
+
+</metadata>

@@ -1,18 +1,11 @@
-# Editor Article Lists (`pkg_editorarticlelists`) for Joomla 5 & 6
+# Editor Article Lists (com_editorarticlelists) for Joomla 5 & 6
 
-A frontend editorial extension bundle for **Joomla 5, and 6** that lets writers and editors review their own work and sitewide unpublished drafts in clean tables, inspect full editorial metadata in a dedicated preview before publishing, and return smoothly to their filtered list view.
+**Language:** English | [Polski](README.pl.md))
+A standalone frontend editorial component for **Joomla 5 and 6** that lets writers and editors review their own work and sitewide unpublished drafts in clean tables, inspect full editorial metadata in a dedicated preview before publishing, and return smoothly to their filtered list view.
 
 ---
 
-## Package Contents
-
-The installation package (`pkg_editorarticlelists.zip`) installs and updates two extensions together:
-
-1. **Component (`com_editorarticlelists`)** — provides two frontend menu item views and a dedicated editorial preview view:
-   * **Unpublished** — displays unpublished, scheduled, and expired articles across the site (or selected categories) for editors and publishers.
-   * **Your Articles** — displays all articles created by the currently logged-in user regardless of their publication state.
-   * **Editorial Article Preview (`preview`)** — a built-in frontend preview view that renders any article (including unpublished, scheduled, expired, or uncategorized drafts) with full editorial metadata, custom fields, tags, links, edit/lock status, and return navigation.
-2. **Content Plugin (`plg_content_editorarticlelists`)** — automatically injects a **Return to list** button when navigating from an editorial list to an article and preserves active list filters, search terms, sorting, and pagination.
+**Migrating from v1.0.x Package:** Starting from v1.1.0, Editor Article Lists is distributed as a standalone component (com_editorarticlelists). If you previously installed pkg_editorarticlelists, uninstall the old package first before installing com_editorarticlelists.zip.
 
 ---
 
@@ -42,10 +35,9 @@ The installation package (`pkg_editorarticlelists.zip`) installs and updates two
 
 ## 🚀 Installation
 
-1. Download the latest `pkg_editorarticlelists.zip` package from [GitHub Releases](https://github.com/JoomlaMediaGuard/joomla-editorarticlelists/releases/latest/download/pkg_editorarticlelists.zip).
+1. Download the latest `com_editorarticlelists.zip` package from [GitHub Releases](https://github.com/JoomlaMediaGuard/joomla-editorarticlelists/releases/latest/download/com_editorarticlelists.zip).
 2. In your Joomla Administrator panel, go to **System → Install → Extensions**.
-3. Upload and install `pkg_editorarticlelists.zip`.
-4. Both `com_editorarticlelists` and `plg_content_editorarticlelists` are installed automatically, and the return button plugin is enabled out of the box.
+3. Upload and install `com_editorarticlelists.zip`.
 
 ---
 
@@ -60,8 +52,8 @@ The installation package (`pkg_editorarticlelists.zip`) installs and updates two
 4. Set **Access** to **Registered** (or your custom Authors/Editors group) and save.
 
 ### 2. Configure Return Button Position (Optional)
-1. Go to **System → Manage → Plugins** and open **Content - Editor Article Lists Return Button** (`plg_content_editorarticlelists`).
-2. In the **Button Position** field, select where the button should appear in the article view:
+1. Open your **Your Articles** or **Unpublished** menu item in Menus → [Your Menu] and switch to the Preview Settings tab.
+2. In the **Return Button Position** field, select where the return button should appear in the editorial article preview:
    * **Above and below article** *(default)*
    * **Above article**
    * **Below article**
@@ -87,68 +79,59 @@ The installation package (`pkg_editorarticlelists.zip`) installs and updates two
 
 *Hovering over each publication and checkout icon reveals exact publish-up/publish-down dates and checkout lock details.*
 
-### Return Button Plugin Settings
-![Plugin Settings](docs/images/administration.png)
-*Configure where the automatic "Back to list" button appears (above, below, or both) with built-in inline help descriptions.*
+### Menu Item Type Selection
+![Menu Item Type Selection](docs/images/admin-articles-editorial-lists.png)
+*Menu item type list showing the available views provided by the Editor Article Lists component.*
+
+### Menu Item Details Tab
+![Menu Item Details Tab](docs/images/admin-menu-item-details-type.png)
+*The Details tab when configuring the Logged-In User Articles - List menu item.*
+
+### Return Button Position Settings
+![Return Button Position Settings](docs/images/admin-menu-item-preview-settings.png)
+*Configuring the return button position (Above and below article, Above article, or Below article) under the Preview Settings tab of a menu item.*
 
 ---
 
 ## 📁 Repository Structure
 
 ```text
+
 joomla-editorarticlelists/
-├── com_editorarticlelists/                 # Component source files
-│   ├── admin/
-│   │   ├── language/                       # Admin language files (en-GB, pl-PL)
-│   │   └── services/
-│   │       └── provider.php                # DI service provider
-│   ├── site/
-│   │   ├── language/                       # Frontend language files (en-GB, pl-PL)
-│   │   ├── src/
-│   │   │   ├── Controller/
-│   │   │   │   └── DisplayController.php   # Main frontend view controller
-│   │   │   ├── Service/
-│   │   │   │   └── Router.php              # SEF URL router
-│   │   │   └── View/
-│   │   │       ├── Preview/
-│   │   │       │   └── HtmlView.php        # Editorial article preview view
-│   │   │       ├── Unpublished/
-│   │   │       │   └── HtmlView.php        # Sitewide unpublished articles view
-│   │   │       └── Yourarticles/
-│   │   │           └── HtmlView.php        # Author's own articles view
-│   │   └── tmpl/
-│   │       ├── preview/
-│   │       │   └── default.php             # Dedicated editorial preview layout
-│   │       ├── unpublished/
-│   │       │   ├── default.php             # Unpublished articles table layout
-│   │       │   └── default.xml             # Menu item definition
-│   │       └── yourarticles/
-│   │           ├── default.php             # Author's articles table layout
-│   │           └── default.xml             # Menu item definition
-│   └── editorarticlelists.xml              # Component manifest
-├── plg_content_editorarticlelists/         # Return button content plugin source files
-│   ├── language/                           # Plugin language files (en-GB, pl-PL)
-│   ├── services/
-│   │   └── provider.php                    # DI service provider
+├── admin/
+│   ├── language/
+│   │   ├── en-GB/com_editorarticlelists.sys.ini — English menu item types and preview settings labels
+│   │   ├── pl-PL/com_editorarticlelists.sys.ini — Polish menu item types and preview settings labels
+│   └── services/provider.php — Dependency injection service provider
+├── site/
+│   ├── language/
+│   │   ├── en-GB/ — English frontend language strings (com_editorarticlelists.ini)
+│   │   ├── pl-PL/ — Polish frontend language strings (com_editorarticlelists.ini)
 │   ├── src/
-│   │   └── Extension/
-│   │       └── Editorarticlelists.php      # Content plugin event subscriber
-│   └── editorarticlelists.xml              # Plugin manifest
-├── language/                               # Package language files (en-GB, pl-PL)
-├── packages/                               # Sub-extension ZIP archives bundled in release
-│   ├── com_editorarticlelists.zip
-│   └── plg_content_editorarticlelists.zip
-├── LICENSE                                 # GNU General Public License v2.0
-├── pkg_editorarticlelists.xml                # Main package manifest
-├── README.md                               # English documentation
-├── README.pl.md                            # Polish documentation
-├── script.php                              # Package installer script (auto-enables plugin)
-└── update.xml                              # Joomla Update System XML manifest
+│   │   ├── Controller/ — Frontend request dispatcher (DisplayController.php)
+│   │   ├── Service/ — SEF URL routing service (Router.php)
+│   │   ├── View/ — Three view classes (Preview, Unpublished, Yourarticles, each containing HtmlView.php)
+│   ├── tmpl/
+│   │   ├── preview/ — Editorial preview layout (default.php)
+│   │   ├── unpublished/ — Sitewide unpublished list layout (default.php) and menu XML (default.xml)
+│   │   ├── yourarticles/ — Author's own articles layout (default.php) and menu XML (default.xml)
+├── docs/images/ - Documentation screenshots
+├── editorarticlelists.xml — Standalone component manifest
+├── LICENSE — GNU General Public License v2.0 or later
+├── README.md — English documentation
+├── README.pl.md — Polish documentation
+└── update.xml — Joomla Update System server manifest
+
 ```
 
 ---
 
 ## Changelog
+
+### v1.1.0 (December 2026)
+* **Changed:** Converted the extension from a multi-extension package (pkg_editorarticlelists) into a lightweight standalone component (com_editorarticlelists) with built-in return button rendering.
+* **Changed:** Moved the Return Button Position setting (Above and below article, Above article, Below article) directly into each menu item's Preview Settings tab.
+* **Removed:** Removed the companion plg_content_editorarticlelists content plugin.
 
 ### v1.0.1 (December 2026)
 * **New:** Added dedicated frontend **Editorial Article Preview** view (`preview`) so authors and editors can preview unpublished, scheduled, expired, and uncategorized articles without needing hidden menu items.

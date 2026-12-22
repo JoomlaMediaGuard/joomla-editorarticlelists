@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Editor Article Lists - Logo Generator (1200x525)</title>
+<style>
+  body {
+    background: #090d16;
+    color: #fff;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    gap: 20px;
+  }
+  button {
+    background: #10b981;
+    color: #fff;
+    border: none;
+    padding: 14px 28px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+  }
+  button:hover { background: #059669; }
+  canvas {
+    border: 1px solid #334155;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+    max-width: 95vw;
+    height: auto;
+  }
+</style>
+</head>
+<body>
+
+<button onclick="downloadPNG()">⬇ Pobierz gotowe logo PNG (1200 × 525 px)</button>
+<canvas id="banner" width="1200" height="525"></canvas>
+
+<script>
+const canvas = document.getElementById('banner');
+const ctx = canvas.getContext('2d');
+
+// 1. Tło gradientowe (ciemny granat/grafit w stylu MediaGuard & ArticleGuard)
+const bgGrad = ctx.createLinearGradient(0, 0, 1200, 525);
+bgGrad.addColorStop(0, '#0f172a');
+bgGrad.addColorStop(0.55, '#162033');
+bgGrad.addColorStop(1, '#0b1120');
+ctx.fillStyle = bgGrad;
+ctx.fillRect(0, 0, 1200, 525);
+
+// 2. Subtelna siatka techniczna w tle
+ctx.strokeStyle = 'rgba(59, 130, 246, 0.06)';
+ctx.lineWidth = 1;
+for (let x = 0; x <= 1200; x += 40) {
+  ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 525); ctx.stroke();
+}
+for (let y = 0; y <= 525; y += 40) {
+  ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1200, y); ctx.stroke();
+}
+
+// 3. Poświata za ikoną (lewa strona)
+const glow = ctx.createRadialGradient(230, 262, 20, 230, 262, 220);
+glow.addColorStop(0, 'rgba(59, 130, 246, 0.28)');
+glow.addColorStop(1, 'rgba(59, 130, 246, 0)');
+ctx.fillStyle = glow;
+ctx.fillRect(0, 0, 500, 525);
+
+// 4. Ikona redakcyjnej listy artykułów + strzałka powrotu (po lewej)
+function roundRect(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+
+// Karta dokumentu/listy
+ctx.fillStyle = '#1e293b';
+ctx.strokeStyle = '#3b82f6';
+ctx.lineWidth = 4;
+roundRect(125, 132, 205, 255, 22);
+ctx.fill();
+ctx.stroke();
+
+// Pasek nagłówka tabeli
+ctx.fillStyle = '#2563eb';
+roundRect(145, 155, 165, 28, 8);
+ctx.fill();
+
+// Wiersze listy artykułów z 4 statusami (opublikowany, oczekujący, nieopublikowany, wygasły)
+const rows = [
+  { y: 205, badge: '#10b981' },
+  { y: 248, badge: '#38bdf8' },
+  { y: 291, badge: '#f59e0b' },
+  { y: 334, badge: '#ef4444' }
+];
+rows.forEach(r => {
+  ctx.fillStyle = r.badge;
+  ctx.beginPath();
+  ctx.arc(162, r.y + 8, 8, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = '#94a3b8';
+  roundRect(182, r.y + 2, 122, 12, 6);
+  ctx.fill();
+});
+
+// Plakietka z przyciskiem "Back to list" (prawy dolny róg ikony)
+ctx.fillStyle = '#10b981';
+ctx.beginPath();
+ctx.arc(325, 365, 38, 0, Math.PI * 2);
+ctx.fill();
+ctx.strokeStyle = '#0f172a';
+ctx.lineWidth = 5;
+ctx.stroke();
+
+// Strzałka powrotu wewnątrz plakietki
+ctx.strokeStyle = '#ffffff';
+ctx.lineWidth = 5;
+ctx.lineCap = 'round';
+ctx.lineJoin = 'round';
+ctx.beginPath();
+ctx.moveTo(338, 365);
+ctx.lineTo(312, 365);
+ctx.moveTo(323, 354);
+ctx.lineTo(312, 365);
+ctx.lineTo(323, 376);
+ctx.stroke();
+
+// 5. Typografia po prawej stronie
+ctx.textBaseline = 'middle';
+
+// Linia 1: Editor
+ctx.font = '800 68px "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+ctx.fillStyle = '#ffffff';
+ctx.fillText('Editor', 410, 195);
+
+// Linia 2: Article Lists (dwukolorowe)
+ctx.fillStyle = '#3b82f6';
+ctx.fillText('Article', 410, 268);
+const articleWidth = ctx.measureText('Article ').width;
+ctx.fillStyle = '#10b981';
+ctx.fillText('Lists', 410 + articleWidth, 268);
+
+// Linia 3: Podtytuł
+ctx.font = '500 25px "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+ctx.fillStyle = '#cbd5e1';
+ctx.fillText('Frontend Article Lists, Editorial Preview & Metadata Card', 412, 332);
+
+// 6. Pigułki kompatybilności Joomla 5 / 6 + Editorial Preview + Component
+const badges = [
+  { label: 'Joomla 5', accent: false },
+  { label: 'Joomla 6', accent: false },
+  { label: 'Editorial Preview', accent: true },
+  { label: 'Component', accent: true }
+];
+let bx = 412;
+ctx.font = '600 18px "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+badges.forEach(item => {
+  const tw = ctx.measureText(item.label).width + 26;
+  ctx.fillStyle = item.accent ? 'rgba(16, 185, 129, 0.16)' : 'rgba(59, 130, 246, 0.16)';
+  ctx.strokeStyle = item.accent ? '#10b981' : '#3b82f6';
+  ctx.lineWidth = 1.5;
+  roundRect(bx, 372, tw, 36, 18);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = item.accent ? '#6ee7b7' : '#93c5fd';
+  ctx.fillText(item.label, bx + 13, 391);
+  bx += tw + 10;
+});
+
+function downloadPNG() {
+  const link = document.createElement('a');
+  link.download = 'editorarticlelists-logo.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+}
+</script>
+</body>
+</html>
