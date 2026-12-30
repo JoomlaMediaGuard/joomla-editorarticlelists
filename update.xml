@@ -28,6 +28,7 @@
 		<description>Final bridge release of the legacy Editor Article Lists package with migration instructions to the standalone com_editorarticlelists component.</description>
 		<element>pkg_editorarticlelists</element>
 		<type>package</type>
+		<client>site</client>
 		<version>1.0.2</version>
 		<infourl title="Editor Article Lists on GitHub">https://github.com/JoomlaMediaGuard/joomla-editorarticlelists</infourl>
 		<downloads>
