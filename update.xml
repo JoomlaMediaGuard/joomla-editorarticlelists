@@ -1,39 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <updates>
-	<!-- Legacy Package (final bridge release v1.0.2 with migration notice to com_editorarticlelists) -->
-	<update>
-		<name>Editor Article Lists Package</name>
-		<description>Final bridge release of the legacy Editor Article Lists package with migration instructions to the standalone com_editorarticlelists component.</description>
-		<element>pkg_editorarticlelists</element>
-		<type>package</type>
-		<client>0</client>
-		<version>1.0.2</version>
-		<infourl title="Editor Article Lists on GitHub">https://github.com/JoomlaMediaGuard/joomla-editorarticlelists</infourl>
-		<downloads>
-			<downloadurl type="full" format="zip">https://github.com/JoomlaMediaGuard/joomla-editorarticlelists/releases/download/v1.0.2/pkg_editorarticlelists.zip</downloadurl>
-			<sha256>d84ae24a8b97b5b52c5d0fc8a387539cd8b423a9045eeda6b6aa1e94b407487d</sha256>
-		</downloads>
-		<tags>
-			<tag>stable</tag>
-		</tags>
-		<maintainer>Marek Gajdziński</maintainer>
-		<maintainerurl>https://github.com/JoomlaMediaGuard</maintainerurl>
-		<targetplatform name="joomla" version="(5|6)\.[0-9]+" />
-		<php_minimum>8.1.0</php_minimum>
-	</update>
-
-	<!-- Standalone Component (v1.1.0) -->
 	<update>
 		<name>Editor Article Lists</name>
 		<description>Standalone editorial article lists component for Joomla 5 and 6 with built-in preview, editorial details card, custom fields, tags, links, and return navigation.</description>
 		<element>com_editorarticlelists</element>
 		<type>component</type>
 		<client>administrator</client>
-		<version>1.1.0</version>
+		<version>1.1.1</version>
 		<infourl title="Editor Article Lists on GitHub">https://github.com/JoomlaMediaGuard/joomla-editorarticlelists</infourl>
 		<downloads>
-			<downloadurl type="full" format="zip">https://github.com/JoomlaMediaGuard/joomla-editorarticlelists/releases/download/v1.1.0/com_editorarticlelists.zip</downloadurl>
-			<sha256>731cd9b30759135a07e7df82e8b3ca296bf65dd7664034d7697b754d61c15511</sha256>
+			<downloadurl type="full" format="zip">https://github.com/JoomlaMediaGuard/joomla-editorarticlelists/releases/download/v1.1.1/com_editorarticlelists.zip</downloadurl>
+			<sha256>f2423b76319f26894855718f8723893382c903f00763d67068ca4b6e8be42e23</sha256>
 		</downloads>
 		<tags>
 			<tag>stable</tag>
