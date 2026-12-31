@@ -3,9 +3,7 @@
 **Language:** English | [Polski](README.pl.md))
 A standalone frontend editorial component for **Joomla 5 and 6** that lets writers and editors review their own work and sitewide unpublished drafts in clean tables, inspect full editorial metadata in a dedicated preview before publishing, and return smoothly to their filtered list view.
 
----
-
-**Migrating from v1.0.x Package:** Starting from v1.1.0, Editor Article Lists is distributed as a standalone component (com_editorarticlelists). If you previously installed pkg_editorarticlelists, uninstall the old package first before installing com_editorarticlelists.zip.
+> **Migrating from v1.0.x Package:** Starting from `v1.1.0`, this extension is distributed as a standalone component (`com_editorarticlelists`). Since **`v1.1.1`**, upgrading or installing the standalone component automatically detaches it from the legacy `pkg_editorarticlelists` package and removes the obsolete content plugin and leftover package records.
 
 ---
 
@@ -120,6 +118,7 @@ joomla-editorarticlelists/
 ├── LICENSE — GNU General Public License v2.0 or later
 ├── README.md — English documentation
 ├── README.pl.md — Polish documentation
+├── script.php — Installer script that cleans up legacy v1.0.x package and plugin remnants
 └── update.xml — Joomla Update System server manifest
 
 ```
@@ -128,21 +127,26 @@ joomla-editorarticlelists/
 
 ## Changelog
 
+### v1.1.1 (December 2026)
+
+- **New:** Added an installer script (`script.php`) that automatically unlinks `com_editorarticlelists` from the legacy `pkg_editorarticlelists` package (`package_id = 0`) during upgrades or fresh installs.
+- **Improved:** Automated removal of the deprecated `plg_content_editorarticlelists` plugin, legacy package database records, and obsolete package manifest when upgrading from `v1.0.x`.
+
 ### v1.1.0 (December 2026)
-* **Changed:** Converted the extension from a multi-extension package (pkg_editorarticlelists) into a lightweight standalone component (com_editorarticlelists) with built-in return button rendering.
-* **Changed:** Moved the Return Button Position setting (Above and below article, Above article, Below article) directly into each menu item's Preview Settings tab.
-* **Removed:** Removed the companion plg_content_editorarticlelists content plugin.
+- **Changed:** Converted the extension from a multi-extension package (pkg_editorarticlelists) into a lightweight standalone component (com_editorarticlelists) with built-in return button rendering.
+- **Changed:** Moved the Return Button Position setting (Above and below article, Above article, Below article) directly into each menu item's Preview Settings tab.
+- **Removed:** Removed the companion plg_content_editorarticlelists content plugin.
 
 ### v1.0.1 (December 2026)
-* **New:** Added dedicated frontend **Editorial Article Preview** view (`preview`) so authors and editors can preview unpublished, scheduled, expired, and uncategorized articles without needing hidden menu items.
-* **New:** Added the **Editorial Details** card in preview mode showing category status, access level, workflow stage, author, all lifecycle dates, hits, featured status, editorial note (`note`), custom fields, tags, and article links.
-* **New:** Added **Checked Out** lock indicator with user name and timestamp tooltip when an editable article is locked by another editor.
-* **Improved:** Upgraded publication status icons to 4 distinct states (**Unpublished**, **Pending** with `publish_up` date, **Published**, and **Expired** with `publish_down` date).
-* **Improved:** Aligned the **Edit** / **Checked Out** control neatly alongside status badges under the article title.
-* **Fixed:** Resolved the extension manager warning notice in the content plugin (`plg_content_editorarticlelists`) manifest/metadata.
+- **New:** Added dedicated frontend **Editorial Article Preview** view (`preview`) so authors and editors can preview unpublished, scheduled, expired, and uncategorized articles without needing hidden menu items.
+- **New:** Added the **Editorial Details** card in preview mode showing category status, access level, workflow stage, author, all lifecycle dates, hits, featured status, editorial note (`note`), custom fields, tags, and article links.
+- **New:** Added **Checked Out** lock indicator with user name and timestamp tooltip when an editable article is locked by another editor.
+- **Improved:** Upgraded publication status icons to 4 distinct states (**Unpublished**, **Pending** with `publish_up` date, **Published**, and **Expired** with `publish_down` date).
+- **Improved:** Aligned the **Edit** / **Checked Out** control neatly alongside status badges under the article title.
+- **Fixed:** Resolved the extension manager warning notice in the content plugin (`plg_content_editorarticlelists`) manifest/metadata.
 
 ### v1.0.0
-* Initial release of `pkg_editorarticlelists` (`com_editorarticlelists` + `plg_content_editorarticlelists`).
+- Initial release of `pkg_editorarticlelists` (`com_editorarticlelists` + `plg_content_editorarticlelists`).
 
 ---
 

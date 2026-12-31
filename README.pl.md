@@ -3,7 +3,7 @@
 **Język:** Polski | [English](README.md)
 Samodzielny komponent redakcyjny na front witryny dla **Joomla 5 i 6**, który umożliwia autorom oraz redaktorom przeglądanie własnych tekstów i nieopublikowanych szkiców z całej witryny w przejrzystych tabelach, sprawdzanie pełnych metadanych redakcyjnych w dedykowanym widoku podglądu przed publikacją oraz wygodny powrót do przefiltrowanej listy.
 
-> **Migracja z pakietu `v1.0.x`:** Począwszy od wersji `1.1.0`, rozszerzenie Editor Article Lists jest dystrybuowane jako samodzielny komponent (`com_editorarticlelists`). Jeśli wcześniej zainstalowałeś pakiet `pkg_editorarticlelists`, najpierw odinstaluj stary pakiet, a dopiero potem zainstaluj archiwum `com_editorarticlelists.zip`.
+> **Migracja z pakietu `v1.0.x`:** Począwszy od wersji `1.1.0`, rozszerzenie jest dystrybuowane jako samodzielny komponent (`com_editorarticlelists`). Od wydania **`v1.1.1`** aktualizacja lub instalacja nowej wersji automatycznie odłącza komponent od dawnego pakietu `pkg_editorarticlelists` oraz usuwa przestarzałą wtyczkę treści i pozostałe wpisy starego pakietu z bazy danych.
 
 ---
 
@@ -131,12 +131,18 @@ joomla-editorarticlelists/
 ├── LICENSE — Licencja GNU General Public License v2.0
 ├── README.md — Dokumentacja w języku angielskim
 ├── README.pl.md — Dokumentacja w języku polskim
+├── script.php — Skrypt instalacyjny automatycznie sprzątający dawny pakiet v1.0.x i wtyczkę
 └── update.xml — Manifest serwera aktualizacji Joomli
 
 ```
 ---
 
 ## Historia zmian (Changelog)
+
+### v1.1.1 (Grudzień 2026)
+
+- **Nowość:** Dodano skrypt instalacyjny (`script.php`) automatycznie odłączający komponent od dawnego pakietu `pkg_editorarticlelists` (`package_id = 0`) podczas aktualizacji lub instalacji.
+- **Ulepszono:** Zapewniono automatyczne odinstalowanie przestarzałego dodatku treści `plg_content_editorarticlelists` oraz usunięcie pustego wpisu starego pakietu z bazy danych i manifestów przy migracji z `v1.0.x`.
 
 ### v1.1.0 (Grudzień 2026)
 
